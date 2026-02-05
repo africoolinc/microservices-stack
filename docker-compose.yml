@@ -166,7 +166,7 @@ services:
     build:
       context: ./services/fintech-app
       dockerfile: Dockerfile
-    container_name: fintech-service
+    container_name: fintech-service-new
     environment:
       SERVICE_ID: fintech-service
     depends_on:
@@ -177,7 +177,7 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - '5002:5000'
+      - '5004:5000'
     networks:
       - backend
 
@@ -234,6 +234,11 @@ services:
       - '9200:9200'
     networks:
       - backend
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
 
   kibana:
     image: kibana:8.14.1
