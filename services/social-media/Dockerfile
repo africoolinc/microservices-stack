@@ -1,5 +1,8 @@
 FROM python:3.11-slim
-RUN pip install --no-cache-dir flask prometheus-flask-exporter python-json-logger redis psycopg2-binary scikit-learn numpy
-COPY src/ /app/src/
 WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/ /app/src/
+COPY frontend/ /app/frontend/
+EXPOSE 5000
 CMD ["python", "-m", "src.main"]
